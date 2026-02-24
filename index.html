@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hello Website</title>
+  <style>
+    .button-group button {
+      padding: 20px 40px;
+      font-size: 1.5em;
+      border-radius: 8px;
+      border: 2px solid black;
+      cursor: pointer;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-right: 20px;
+      transition: background 0.2s;
+    }
+    .button-group button:last-child {
+      margin-right: 0;
+    }
+    .button-group {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #fafafa;
+      display: inline-block;
+    }
+    .button-group button:hover {
+      background: #e0e0e0;
+    }
+    #checkbox-container label {
+      font-size: 1.3em;
+    }
+  </style>
+</head>
+<body>
+  <h1>BrightForge - Dominion IV</h1>
+  <h2>Choose Your Race</h2>
+  <div class="button-group">
+    <button onclick="spawnCheckbox('Ork')">Ork</button>
+    <button onclick="spawnCheckbox('Dwarf')">Dwarf</button>
+    <button onclick="spawnCheckbox('Human')">Human</button>
+    <button onclick="spawnCheckbox('Elf')">Elf</button>
+  </div>
+  <div id="checkbox-container"></div>
+  <script>
+    let selectedRace = '';
+    function spawnCheckbox(race) {
+      selectedRace = race;
+      const container = document.getElementById('checkbox-container');
+      if (!document.getElementById('confirmed-checkbox')) {
+        const label = document.createElement('label');
+        label.style.marginTop = '20px';
+        label.style.display = 'block';
+        label.style.fontSize = '1.5em';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = 'confirmed-checkbox';
+        checkbox.onchange = function() {
+          if (checkbox.checked) {
+            // Remove all except title
+            document.querySelectorAll('h2, .button-group, #checkbox-container').forEach(el => el.remove());
+            // Show selected race as subheading
+            const h2 = document.createElement('h2');
+            h2.textContent = 'You selected: ' + selectedRace;
+            document.body.appendChild(h2);
+          }
+        };
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(' Confirm?'));
+        container.appendChild(label);
+      }
+    }
+  </script>
+</body>
+</html>
